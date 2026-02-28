@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 30% 98%; /* Warm White */
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 1rem;
+
+    /* Custom Brand Colors */
+    --lime: 84 100% 59%;
+    --coral: 0 100% 67%;
+    --skyblue: 195 100% 50%;
+    --purple: 270 100% 60%;
+    --yellow: 54 100% 50%;
+  }
+
+  .dark {
+    --background: 240 10% 4%; /* Near Black */
+    --foreground: 0 0% 98%;
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-extrabold uppercase tracking-tight;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-syne), sans-serif;
+  }
+  .font-body {
+    font-family: var(--font-nunito), sans-serif;
+  }
+  
+  /* High Contrast Utility Classes */
+  .bg-brand-lime { background-color: hsl(var(--lime)); }
+  .text-brand-lime { color: hsl(var(--lime)); }
+  
+  .bg-brand-coral { background-color: hsl(var(--coral)); }
+  .text-brand-coral { color: hsl(var(--coral)); }
+  
+  .bg-brand-skyblue { background-color: hsl(var(--skyblue)); }
+  .text-brand-skyblue { color: hsl(var(--skyblue)); }
+  
+  .bg-brand-purple { background-color: hsl(var(--purple)); }
+  .text-brand-purple { color: hsl(var(--purple)); }
+  
+  .bg-brand-yellow { background-color: hsl(var(--yellow)); }
+  .text-brand-yellow { color: hsl(var(--yellow)); }
+
+  .neo-brutalism {
+    @apply border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-x-[4px] active:translate-y-[4px] active:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+  }
+
+  .text-shadow-hero {
+    text-shadow: 4px 4px 0px rgba(0,0,0,1);
+  }
+}
