@@ -35,7 +35,7 @@ createAppKit({
   },
   themeMode: 'dark',
   themeVariables: {
-    '--w3m-accent': '#836EF9', // Monad purple
+    '--w3m-accent': '#6E54FF', // Monad purple
     '--w3m-border-radius-master': '16px',
   },
   allWallets: 'SHOW',

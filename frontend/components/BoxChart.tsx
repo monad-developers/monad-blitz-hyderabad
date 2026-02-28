@@ -346,7 +346,7 @@ export function BoxChart({ width, height, betAmount, userAddress, onToast, onRes
 
   if (!scales) {
     return (
-      <div className="w-full h-full flex items-center justify-center text-white font-bold text-sm bg-[#1a1a2e]">
+      <div className="w-full h-full flex items-center justify-center text-white font-bold text-sm bg-[#0E091C]">
         LOADING...
       </div>
     );
@@ -355,11 +355,11 @@ export function BoxChart({ width, height, betAmount, userAddress, onToast, onRes
   const dp = currentPrice > 0 ? currentPrice : scaleAnchorPrice;
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#1a1a2e] flex flex-col">
+    <div className="relative w-full h-full overflow-hidden bg-[#0E091C] flex flex-col">
       {/* Top: market price bar */}
-      <div className="shrink-0 flex items-center justify-center gap-2 py-1.5 px-2 border-b-2 border-black/30 bg-[#0f0f23] z-30">
+      <div className="shrink-0 flex items-center justify-center gap-2 py-1.5 px-2 border-b-2 border-black/30 bg-[#070412] z-30">
         <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider">{MARKET_LABEL[market]}</span>
-        <span className="text-sm font-extrabold text-[#FFD700] tabular-nums">
+        <span className="text-sm font-extrabold text-[#DDD7FE] tabular-nums">
           ${dp.toLocaleString(undefined, priceFmtOpts)}
         </span>
       </div>
@@ -368,20 +368,20 @@ export function BoxChart({ width, height, betAmount, userAddress, onToast, onRes
       <div className="flex-1 min-h-0 relative">
         {/* Price loading overlay */}
         {!priceReady && (
-          <div className="absolute inset-0 z-[25] flex flex-col items-center justify-center bg-[#1a1a2e]/97 pointer-events-auto">
-            <div className="flex flex-col items-center gap-4 px-6 py-5 rounded-xl border-2 border-[#FFD700]/30 bg-black/40 shadow-lg">
+          <div className="absolute inset-0 z-[25] flex flex-col items-center justify-center bg-[#0E091C]/97 pointer-events-auto">
+            <div className="flex flex-col items-center gap-4 px-6 py-5 rounded-xl border-2 border-[#6E54FF]/30 bg-black/40 shadow-lg">
               <div className="relative">
-                <div className="w-12 h-12 rounded-full border-4 border-[#FFD700]/30 border-t-[#FFD700] animate-spin" />
-                <div className="absolute inset-0 w-12 h-12 rounded-full border-4 border-transparent border-b-[#00FF88]/50 animate-spin" style={{ animationDuration: '1.5s', animationDirection: 'reverse' }} />
+                <div className="w-12 h-12 rounded-full border-4 border-[#6E54FF]/30 border-t-[#6E54FF] animate-spin" />
+                <div className="absolute inset-0 w-12 h-12 rounded-full border-4 border-transparent border-b-[#85E6FF]/50 animate-spin" style={{ animationDuration: '1.5s', animationDirection: 'reverse' }} />
               </div>
               <div className="text-center">
-                <p className="text-[#FFD700] font-extrabold text-sm uppercase tracking-wider animate-pulse">
+                <p className="text-[#DDD7FE] font-extrabold text-sm uppercase tracking-wider animate-pulse">
                   Loading for you
                 </p>
                 <p className="text-gray-400 text-[10px] mt-1.5">
                   Fetching live price… you can bet once ready
                 </p>
-                <span className="inline-block mt-2 text-[#FFD700]/80 text-[10px] font-bold animate-pulse" style={{ animationDuration: '1.2s' }}>
+                <span className="inline-block mt-2 text-[#DDD7FE]/80 text-[10px] font-bold animate-pulse" style={{ animationDuration: '1.2s' }}>
                   • • •
                 </span>
               </div>
@@ -391,7 +391,7 @@ export function BoxChart({ width, height, betAmount, userAddress, onToast, onRes
 
         {/* Left: Y-axis price labels */}
         <div
-          className="absolute left-0 top-0 bottom-0 z-20 pointer-events-none border-r-2 border-black/40 bg-[#1a1a2e]"
+          className="absolute left-0 top-0 bottom-0 z-20 pointer-events-none border-r-2 border-black/40 bg-[#0E091C]"
           style={{ width: scales?.axisWidth ?? 56 }}
         >
           <div className="px-1.5 py-1 border-b border-black/30">
@@ -405,16 +405,16 @@ export function BoxChart({ width, height, betAmount, userAddress, onToast, onRes
                 style={{ top: t.y - 10 }}
               >
                 {t.isBase && (
-                  <span className="text-[8px] font-bold text-[#FFD700] bg-black/60 px-1 rounded mr-0.5">BASE</span>
+                  <span className="text-[8px] font-bold text-[#DDD7FE] bg-black/60 px-1 rounded mr-0.5">BASE</span>
                 )}
-                <span className={`text-[10px] font-bold tabular-nums ${t.isBase ? 'text-[#FFD700]' : 'text-gray-400'}`}>
+                <span className={`text-[10px] font-bold tabular-nums ${t.isBase ? 'text-[#DDD7FE]' : 'text-gray-400'}`}>
                   ${t.price.toLocaleString(undefined, priceFmtOpts)}
                 </span>
               </div>
             ))}
           </div>
-          <div className="absolute bottom-0 left-0 right-0 px-1.5 py-1 border-t border-black/30 bg-[#1a1a2e]">
-            <span className="text-[10px] font-extrabold text-[#00FF88]">
+          <div className="absolute bottom-0 left-0 right-0 px-1.5 py-1 border-t border-black/30 bg-[#0E091C]">
+            <span className="text-[10px] font-extrabold text-[#85E6FF]">
               ${dp.toLocaleString(undefined, priceFmtOpts)}
             </span>
           </div>
@@ -433,23 +433,23 @@ export function BoxChart({ width, height, betAmount, userAddress, onToast, onRes
               y1={scales?.yScale(baselinePrice) ?? 0}
               x2={width}
               y2={scales?.yScale(baselinePrice) ?? 0}
-              stroke="#FFD700"
+              stroke="#6E54FF"
               strokeWidth="1"
               strokeDasharray="4 4"
               strokeOpacity="0.7"
             />
             {chartPath && (
-              <path d={chartPath} fill="none" stroke="#00ff88" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={chartPath} fill="none" stroke="#85E6FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
             )}
             {currentPrice > 0 && (
               <>
-                <circle cx={tipX} cy={scales.yScale(currentPrice)} r={5} fill="#00ff88" stroke="#000" strokeWidth="2" />
+                <circle cx={tipX} cy={scales.yScale(currentPrice)} r={5} fill="#85E6FF" stroke="#000" strokeWidth="2" />
                 <line
                   x1={scales?.axisWidth ?? 56}
                   y1={scales.yScale(currentPrice)}
                   x2={tipX}
                   y2={scales.yScale(currentPrice)}
-                  stroke="#00ff88"
+                  stroke="#85E6FF"
                   strokeWidth="1.5"
                   strokeOpacity="0.8"
                 />
@@ -467,7 +467,7 @@ export function BoxChart({ width, height, betAmount, userAddress, onToast, onRes
           {betResults.map((r) => (
             <div key={r.id} className="absolute z-30 pointer-events-none animate-bounce"
               style={{ left: r.x - (scales?.axisWidth ?? 56) - 30, top: r.y - 20 }}>
-              <div className={`px-2 py-1 border-3 border-black font-bold text-xs shadow-[2px_2px_0px_#000] ${r.won ? 'bg-[#00ff88] text-black' : 'bg-[#ff6b6b] text-white'}`}>
+              <div className={`px-2 py-1 border-3 border-black font-bold text-xs shadow-[2px_2px_0px_#000] ${r.won ? 'bg-[#85E6FF] text-black' : 'bg-[#FF8EE4] text-black'}`}>
                 {r.won ? `+${r.payout.toFixed(6)}` : 'LOST'}
               </div>
             </div>
@@ -484,17 +484,17 @@ export function BoxChart({ width, height, betAmount, userAddress, onToast, onRes
             let bg: string; let bd: string; let txtColor: string;
 
             if (cell.status === 'won' && hasBet) {
-              bg = '#00ff88'; bd = '3px solid #000'; txtColor = '#000';
+              bg = '#85E6FF'; bd = '3px solid #000'; txtColor = '#000';
             } else if (cell.status === 'won') {
-              bg = 'rgba(0,255,136,0.3)'; bd = '2px solid #00ff88'; txtColor = '#00ff88';
+              bg = 'rgba(133,230,255,0.3)'; bd = '2px solid #85E6FF'; txtColor = '#85E6FF';
             } else if (cell.status === 'lost') {
               bg = 'rgba(255,255,255,0.03)'; bd = '1px solid rgba(255,255,255,0.08)'; txtColor = 'rgba(255,255,255,0.15)';
             } else if (hasBet) {
-              bg = '#00d4ff'; bd = '3px solid #000'; txtColor = '#000';
+              bg = '#6E54FF'; bd = '3px solid #000'; txtColor = '#fff';
             } else if (canTap) {
-              bg = 'rgba(240,230,140,0.08)'; bd = '1px solid rgba(240,230,140,0.3)'; txtColor = 'rgba(240,230,140,0.7)';
+              bg = 'rgba(110,84,255,0.08)'; bd = '1px solid rgba(110,84,255,0.3)'; txtColor = 'rgba(221,215,254,0.7)';
             } else {
-              bg = 'rgba(240,230,140,0.03)'; bd = '1px solid rgba(240,230,140,0.1)'; txtColor = 'rgba(240,230,140,0.2)';
+              bg = 'rgba(110,84,255,0.03)'; bd = '1px solid rgba(110,84,255,0.1)'; txtColor = 'rgba(221,215,254,0.2)';
             }
 
             const axisW = scales?.axisWidth ?? 56;
@@ -533,7 +533,7 @@ export function BoxChart({ width, height, betAmount, userAddress, onToast, onRes
                 >
                   <span>{displayMultiplier.toFixed(1)}x</span>
                   {potentialWin > 0 && (
-                    <span className="text-[8px] font-extrabold text-[#00FF88] leading-tight mt-0.5">
+                    <span className="text-[8px] font-extrabold text-[#85E6FF] leading-tight mt-0.5">
                       Win: {potentialWin.toFixed(6)} ETH
                     </span>
                   )}

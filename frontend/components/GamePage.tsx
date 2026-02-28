@@ -132,13 +132,13 @@ function BetPanel({
   };
 
   return (
-    <div className="shrink-0 bg-[#1a1a2e] border-t-4 border-black px-3 py-2">
+    <div className="shrink-0 bg-[#0E091C] border-t-4 border-black px-3 py-2">
       <div className="flex gap-1.5 items-center flex-wrap">
         {noBalance ? (
           <button
             type="button"
             onClick={openDeposit}
-            className="neo-btn bg-[#FFD700] text-black text-xs font-extrabold px-4 py-1.5 w-20"
+            className="neo-btn bg-[#6E54FF] text-white text-xs font-extrabold px-4 py-1.5 w-20"
           >
             DEPOSIT
           </button>
@@ -158,7 +158,7 @@ function BetPanel({
           type="button"
           onClick={onHalf}
           disabled={!canHalf}
-          className="neo-btn px-2.5 py-1.5 text-[11px] font-extrabold border-2 border-black bg-[#2a2a4e] text-white disabled:opacity-40 disabled:cursor-not-allowed"
+          className="neo-btn px-2.5 py-1.5 text-[11px] font-extrabold border-2 border-black bg-[#1B1D21] text-white disabled:opacity-40 disabled:cursor-not-allowed"
         >
           ½
         </button>
@@ -166,7 +166,7 @@ function BetPanel({
           type="button"
           onClick={onDouble}
           disabled={!canDouble}
-          className="neo-btn px-2.5 py-1.5 text-[11px] font-extrabold border-2 border-black bg-[#2a2a4e] text-white disabled:opacity-40 disabled:cursor-not-allowed"
+          className="neo-btn px-2.5 py-1.5 text-[11px] font-extrabold border-2 border-black bg-[#1B1D21] text-white disabled:opacity-40 disabled:cursor-not-allowed"
         >
           2×
         </button>
@@ -181,8 +181,8 @@ function BetPanel({
               className={`px-2 py-1.5 text-[10px] font-bold border-2 border-black transition
                 ${
                   betAmount === String(a)
-                    ? "bg-[#FFD700] text-black shadow-[2px_2px_0px_#000]"
-                    : "bg-[#2a2a4e] text-white shadow-[2px_2px_0px_#000]"
+                    ? "bg-[#6E54FF] text-white shadow-[2px_2px_0px_#000]"
+                    : "bg-[#1B1D21] text-white shadow-[2px_2px_0px_#000]"
                 }
                 disabled:opacity-40 disabled:cursor-not-allowed`}
             >
@@ -491,14 +491,14 @@ export function GamePage() {
   const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
   return (
-    <div className="h-screen max-h-screen w-full bg-[#FFFBEB] flex flex-col overflow-hidden select-none">
+    <div className="h-screen max-h-screen w-full bg-[#FBFAF9] flex flex-col overflow-hidden select-none">
       {/* ─── HEADER ─── */}
-      <header className="shrink-0 bg-[#FFD700] border-b-4 border-black px-4 py-2 flex items-center justify-between">
+      <header className="shrink-0 bg-[#6E54FF] border-b-4 border-black px-4 py-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h1 className="font-extrabold text-black text-base tracking-tight uppercase">
+          <h1 className="font-extrabold text-white text-base tracking-tight uppercase">
             TradeBlitz
           </h1>
-          <span className="text-[9px] font-bold bg-black text-[#836EF9] px-1.5 py-0.5 rounded uppercase tracking-wider">
+          <span className="text-[9px] font-bold bg-[#DDD7FE] text-[#6E54FF] px-1.5 py-0.5 rounded uppercase tracking-wider">
             Monad
           </span>
         </div>
@@ -507,7 +507,7 @@ export function GamePage() {
             <button
               type="button"
               onClick={() => disconnect()}
-              className="neo-btn bg-white text-black text-[10px] font-bold px-2.5 py-1"
+              className="neo-btn bg-white text-[#6E54FF] text-[10px] font-bold px-2.5 py-1"
             >
               {short(address)}
             </button>
@@ -515,7 +515,7 @@ export function GamePage() {
             <button
               type="button"
               onClick={() => open()}
-              className="neo-btn bg-[#836EF9] text-white text-[11px] font-bold px-4 py-1.5"
+              className="neo-btn bg-white text-[#6E54FF] text-[11px] font-bold px-4 py-1.5"
             >
               CONNECT
             </button>
@@ -525,20 +525,20 @@ export function GamePage() {
 
       {/* ─── BALANCE + DEPOSIT/WITHDRAW ─── */}
       {isConnected && (
-        <div className="shrink-0 bg-[#1a1a2e] border-b-4 border-black px-3 py-2 flex items-center justify-between gap-2">
+        <div className="shrink-0 bg-[#0E091C] border-b-4 border-black px-3 py-2 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <div className="flex items-center gap-1 bg-[#0f0f23] border-2 border-[#00FF88] px-2 py-0.5 rounded">
+            <div className="flex items-center gap-1 bg-[#070412] border-2 border-[#85E6FF] px-2 py-0.5 rounded">
               <span className="text-[9px] font-bold text-gray-400 uppercase">
                 💰
               </span>
-              <span className="font-extrabold text-[#00FF88] text-[11px]">
+              <span className="font-extrabold text-[#85E6FF] text-[11px]">
                 {isLoadingBalance ? "···" : balance.toFixed(6)}
               </span>
               <span className="text-[8px] font-bold text-gray-400">ETH</span>
             </div>
             {/* Protocol TVL pill */}
-            <div className="flex items-center gap-1 bg-[#0f0f23] border border-[#836EF9]/40 px-2 py-0.5 rounded">
-              <span className="text-[8px] font-bold text-[#836EF9]">TVL</span>
+            <div className="flex items-center gap-1 bg-[#070412] border border-[#6E54FF]/40 px-2 py-0.5 rounded">
+              <span className="text-[8px] font-bold text-[#6E54FF]">TVL</span>
               <span className="font-bold text-white text-[10px]">
                 {tvl.toFixed(3)}
               </span>
@@ -549,14 +549,14 @@ export function GamePage() {
             <button
               type="button"
               onClick={() => setShowDeposit(true)}
-              className="neo-btn bg-[#00FF88] text-black text-[10px] font-bold px-3 py-1"
+              className="neo-btn bg-[#85E6FF] text-black text-[10px] font-bold px-3 py-1"
             >
               DEPOSIT
             </button>
             <button
               type="button"
               onClick={() => setShowWithdraw(true)}
-              className="neo-btn bg-[#00D4FF] text-black text-[10px] font-bold px-3 py-1"
+              className="neo-btn bg-[#B9E3F9] text-black text-[10px] font-bold px-3 py-1"
             >
               WITHDRAW
             </button>
@@ -566,7 +566,7 @@ export function GamePage() {
 
       {/* ─── ACTIVE BETS ─── */}
       {tab === "game" && activeBets.length > 0 && (
-        <div className="shrink-0 bg-[#00D4FF] border-b-4 border-black px-4 py-1 flex items-center justify-center">
+        <div className="shrink-0 bg-[#B9E3F9] border-b-4 border-black px-4 py-1 flex items-center justify-center">
           <span className="font-bold text-black text-[11px] uppercase tracking-wide animate-pulse">
             {activeBets.length} ACTIVE BET{activeBets.length > 1 ? "S" : ""} —
             WAITING
@@ -576,8 +576,8 @@ export function GamePage() {
 
       {/* ─── ERROR ─── */}
       {error && (
-        <div className="shrink-0 bg-[#FF6B6B] border-b-4 border-black px-4 py-1.5 flex items-center justify-between">
-          <span className="text-white text-[11px] font-bold">{error}</span>
+        <div className="shrink-0 bg-[#FF8EE4] border-b-4 border-black px-4 py-1.5 flex items-center justify-between">
+          <span className="text-black text-[11px] font-bold">{error}</span>
           <button
             type="button"
             onClick={clearError}
@@ -591,7 +591,7 @@ export function GamePage() {
       {/* ─── TOAST ─── */}
       {toast && (
         <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 pointer-events-none">
-          <div className="neo-btn bg-[#1a1a2e] text-white text-xs font-bold px-4 py-2">
+          <div className="neo-btn bg-[#0E091C] text-white text-xs font-bold px-4 py-2">
             {toast}
           </div>
         </div>
@@ -604,7 +604,7 @@ export function GamePage() {
           onClick={() => !depositPending && setShowDeposit(false)}
         >
           <div
-            className="neo-card bg-[#FFFBEB] w-full max-w-xs p-4 space-y-3"
+            className="neo-card bg-[#FBFAF9] w-full max-w-xs p-4 space-y-3"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="font-extrabold text-black text-sm uppercase">
@@ -616,7 +616,7 @@ export function GamePage() {
             </p>
             <p className="text-[10px] font-bold text-black">
               Wallet:{" "}
-              <span className="text-[#00FF88] font-extrabold">
+              <span className="text-[#85E6FF] font-extrabold">
                 {walletBalanceData ? walletBalanceEth.toFixed(6) : "···"} ETH
               </span>
             </p>
@@ -632,7 +632,7 @@ export function GamePage() {
                     type="button"
                     onClick={() => setDepositAmount(amt.toFixed(6))}
                     className={`flex-1 py-1.5 text-[10px] font-bold border-2 border-black transition
-                      ${isSelected ? "bg-[#FFD700] text-black shadow-[2px_2px_0px_#000]" : "bg-white text-black shadow-[2px_2px_0px_#000]"}`}
+                      ${isSelected ? "bg-[#6E54FF] text-white shadow-[2px_2px_0px_#000]" : "bg-white text-[#6E54FF] shadow-[2px_2px_0px_#000]"}`}
                   >
                     {pct === 1 ? "Max" : `${pct * 100}%`}
                   </button>
@@ -656,7 +656,7 @@ export function GamePage() {
                 parseFloat(depositAmount) > walletBalanceEth
               }
               onClick={handleDeposit}
-              className="neo-btn w-full bg-[#00FF88] text-black text-sm font-extrabold py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="neo-btn w-full bg-[#85E6FF] text-black text-sm font-extrabold py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {depositPending
                 ? "CONFIRMING..."
@@ -673,7 +673,7 @@ export function GamePage() {
           onClick={() => !withdrawPending && setShowWithdraw(false)}
         >
           <div
-            className="neo-card bg-[#FFFBEB] w-full max-w-xs p-4 space-y-3"
+            className="neo-card bg-[#FBFAF9] w-full max-w-xs p-4 space-y-3"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="font-extrabold text-black text-sm uppercase">
@@ -685,7 +685,7 @@ export function GamePage() {
               {contractBalanceEth.toFixed(6)} ETH
             </p>
             {contractShortfall && (
-              <div className="bg-[#FFD700] border-2 border-black shadow-[2px_2px_0px_#000] px-3 py-2 text-[10px] font-bold text-black">
+              <div className="bg-[#FFAE45] border-2 border-black shadow-[2px_2px_0px_#000] px-3 py-2 text-[10px] font-bold text-black">
                 You can withdraw up to {maxWithdraw.toFixed(6)} ETH right now.
                 More available soon.
               </div>
@@ -721,7 +721,7 @@ export function GamePage() {
                 parseFloat(withdrawAmount) > maxWithdraw
               }
               onClick={handleWithdraw}
-              className="neo-btn w-full bg-[#00D4FF] text-black text-sm font-extrabold py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="neo-btn w-full bg-[#B9E3F9] text-black text-sm font-extrabold py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {withdrawPending
                 ? "CONFIRMING..."
@@ -737,7 +737,7 @@ export function GamePage() {
         {tab === "game" && (
           <>
             {/* Asset category + market selector */}
-            <div className="shrink-0 border-b-2 border-black/20 bg-[#0f0f23] px-2 py-1.5 flex flex-col gap-1">
+            <div className="shrink-0 border-b-2 border-black/20 bg-[#070412] px-2 py-1.5 flex flex-col gap-1">
               <div className="flex gap-1">
                 <button
                   type="button"
@@ -747,8 +747,8 @@ export function GamePage() {
                   }}
                   className={`flex-1 py-1 text-[10px] font-bold uppercase rounded border-2 transition-all ${
                     assetCategory === "crypto"
-                      ? "bg-[#FFD700] text-black border-black shadow-[2px_2px_0px_#000]"
-                      : "bg-[#1a1a2e] text-gray-400 border-black/30 hover:border-[#FFD700]/50 hover:text-[#FFD700]"
+                      ? "bg-[#6E54FF] text-white border-black shadow-[2px_2px_0px_#000]"
+                      : "bg-[#0E091C] text-gray-400 border-black/30 hover:border-[#6E54FF]/50 hover:text-[#6E54FF]"
                   }`}
                 >
                   Crypto
@@ -761,8 +761,8 @@ export function GamePage() {
                   }}
                   className={`flex-1 py-1 text-[10px] font-bold uppercase rounded border-2 transition-all ${
                     assetCategory === "metal"
-                      ? "bg-[#FFD700] text-black border-black shadow-[2px_2px_0px_#000]"
-                      : "bg-[#1a1a2e] text-gray-400 border-black/30 hover:border-[#FFD700]/50 hover:text-[#FFD700]"
+                      ? "bg-[#6E54FF] text-white border-black shadow-[2px_2px_0px_#000]"
+                      : "bg-[#0E091C] text-gray-400 border-black/30 hover:border-[#6E54FF]/50 hover:text-[#6E54FF]"
                   }`}
                 >
                   Metals
@@ -776,8 +776,8 @@ export function GamePage() {
                     onClick={() => setMarket(m)}
                     className={`flex-1 py-1.5 px-2 text-[11px] font-bold uppercase rounded border-2 transition-all ${
                       market === m
-                        ? "bg-[#FFD700] text-black border-black shadow-[2px_2px_0px_#000]"
-                        : "bg-[#1a1a2e] text-gray-400 border-black/30 hover:border-[#FFD700]/50 hover:text-[#FFD700]"
+                        ? "bg-[#6E54FF] text-white border-black shadow-[2px_2px_0px_#000]"
+                        : "bg-[#0E091C] text-gray-400 border-black/30 hover:border-[#6E54FF]/50 hover:text-[#6E54FF]"
                     }`}
                   >
                     {MARKET_LABELS[m]}
@@ -803,11 +803,11 @@ export function GamePage() {
 
         {/* ── RANKS TAB ── */}
         {tab === "ranks" && (
-          <div className="flex-1 overflow-y-auto bg-[#0f0f23] px-3 py-3 space-y-3">
+          <div className="flex-1 overflow-y-auto bg-[#070412] px-3 py-3 space-y-3">
             {/* Header */}
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-extrabold text-[#FFD700] text-sm uppercase tracking-wider">
+                <h2 className="font-extrabold text-[#DDD7FE] text-sm uppercase tracking-wider">
                   Global Leaderboard
                 </h2>
                 <p className="text-[9px] text-gray-400 font-bold mt-0.5 uppercase tracking-wide">
@@ -830,45 +830,45 @@ export function GamePage() {
                     .catch(() => {})
                     .finally(() => setLoadingLeaders(false));
                 }}
-                className="neo-btn bg-[#2a2a4e] text-[#FFD700] text-[9px] font-bold px-2 py-1"
+                className="neo-btn bg-[#1B1D21] text-[#DDD7FE] text-[9px] font-bold px-2 py-1"
               >
                 ↺ REFRESH
               </button>
             </div>
 
             {/* Protocol stats */}
-            <div className="bg-[#0f0f1a] border-2 border-[#836EF9]/30 px-3 py-2 flex items-center gap-4">
-              <span className="text-[9px] font-bold text-[#836EF9] uppercase tracking-widest">
+            <div className="bg-[#070412] border-2 border-[#6E54FF]/30 px-3 py-2 flex items-center gap-4">
+              <span className="text-[9px] font-bold text-[#6E54FF] uppercase tracking-widest">
                 Monad Testnet
               </span>
               <span className="text-[9px] font-bold text-gray-400">
                 TVL:{" "}
-                <span className="text-[#FFD700]">{tvl.toFixed(4)} ETH</span>
+                <span className="text-[#DDD7FE]">{tvl.toFixed(4)} ETH</span>
               </span>
               <span className="text-[9px] font-bold text-gray-400">
                 Players:{" "}
-                <span className="text-[#00D4FF]">
+                <span className="text-[#85E6FF]">
                   {totalUsers.toLocaleString()}
                 </span>
               </span>
             </div>
 
             {/* $50 USDC Prize Pool Banner */}
-            <div className="relative overflow-hidden border-4 border-[#FFD700] shadow-[0_0_20px_#FFD700aa] bg-gradient-to-br from-[#2a1a00] via-[#1a1200] to-[#0d0d00]">
-              <div className="bg-[#FFD700] px-3 py-1 flex items-center justify-between">
-                <span className="text-black font-extrabold text-[9px] uppercase tracking-[0.15em]">
+            <div className="relative overflow-hidden border-4 border-[#6E54FF] shadow-[0_0_20px_#6E54FFaa] bg-gradient-to-br from-[#0E091C] via-[#1a0e3e] to-[#0E091C]">
+              <div className="bg-[#6E54FF] px-3 py-1 flex items-center justify-between">
+                <span className="text-white font-extrabold text-[9px] uppercase tracking-[0.15em]">
                   🏆 Weekly Prize Pool — Top 10 by Volume
                 </span>
-                <span className="text-black font-bold text-[8px] uppercase tracking-wide">
+                <span className="text-white font-bold text-[8px] uppercase tracking-wide">
                   Each winner gets $5
                 </span>
               </div>
               <div className="px-4 py-3 flex items-center justify-between">
                 <div>
-                  <div className="text-[#FFD700] font-extrabold text-3xl leading-none tracking-tight">
+                  <div className="text-[#DDD7FE] font-extrabold text-3xl leading-none tracking-tight">
                     $50
                   </div>
-                  <div className="text-[#FFD700]/80 font-extrabold text-[10px] mt-0.5 uppercase tracking-wider">
+                  <div className="text-[#DDD7FE]/80 font-extrabold text-[10px] mt-0.5 uppercase tracking-wider">
                     {potCurrency} Prize Pool
                   </div>
                   <p className="text-gray-300 text-[9px] font-bold mt-1.5">
@@ -886,7 +886,7 @@ export function GamePage() {
                     <div className="bg-[#CD7F32] text-black font-extrabold text-xs px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_#000]">
                       🥉 $5 {potCurrency}
                     </div>
-                    <div className="bg-[#2a2a4e] text-gray-300 font-bold text-[9px] px-2 py-0.5 border border-black">
+                    <div className="bg-[#1B1D21] text-[#DDD7FE] font-bold text-[9px] px-2 py-0.5 border border-black">
                       #4–10 · $5 each
                     </div>
                   </div>
@@ -896,7 +896,7 @@ export function GamePage() {
 
             {loadingLeaders ? (
               <div className="flex items-center justify-center py-10">
-                <span className="neo-btn bg-[#FFD700] text-black text-xs font-bold px-4 py-2 animate-pulse pointer-events-none">
+                <span className="neo-btn bg-[#6E54FF] text-white text-xs font-bold px-4 py-2 animate-pulse pointer-events-none">
                   LOADING...
                 </span>
               </div>
@@ -929,10 +929,10 @@ export function GamePage() {
                       key={l.address}
                       className={`border-2 shadow-[3px_3px_0px_#000] px-3 py-2.5 ${
                         isMe
-                          ? "bg-[#1a1a4e] border-[#FFD700] shadow-[3px_3px_0px_#FFD700]"
+                          ? "bg-[#1a0e3e] border-[#6E54FF] shadow-[3px_3px_0px_#6E54FF]"
                           : isTop10
-                            ? "bg-[#1a1a3e] border-[#FFD700]/40"
-                            : "bg-[#1a1a3e] border-black"
+                            ? "bg-[#160b32] border-[#6E54FF]/40"
+                            : "bg-[#160b32] border-black"
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -944,7 +944,7 @@ export function GamePage() {
                                 ? "bg-[#C0C0C0] text-black"
                                 : l.rank === 3
                                   ? "bg-[#CD7F32] text-black"
-                                  : "bg-[#2a2a4e] text-white"
+                                  : "bg-[#1B1D21] text-[#DDD7FE]"
                           }`}
                         >
                           {rankEmoji ?? `#${l.rank}`}
@@ -955,28 +955,28 @@ export function GamePage() {
                               {name}
                             </span>
                             {isMe && (
-                              <span className="bg-[#00D4FF] text-black text-[7px] font-extrabold px-1 py-0 border border-black">
+                              <span className="bg-[#85E6FF] text-black text-[7px] font-extrabold px-1 py-0 border border-black">
                                 YOU
                               </span>
                             )}
                             {isTop10 && (
-                              <span className="bg-[#FFD700] text-black text-[7px] font-extrabold px-1 py-0 border border-black">
+                              <span className="bg-[#6E54FF] text-white text-[7px] font-extrabold px-1 py-0 border border-black">
                                 TOP 10
                               </span>
                             )}
                           </div>
                           <div className="flex items-center gap-x-2.5 gap-y-0.5 mt-0.5 flex-wrap">
-                            <span className="text-[#00D4FF] text-[9px] font-extrabold">
+                            <span className="text-[#85E6FF] text-[9px] font-extrabold">
                               📊 {l.totalBetted.toFixed(4)} ETH
                             </span>
-                            <span className="text-[#00FF88] text-[9px] font-bold">
+                            <span className="text-[#85E6FF] text-[9px] font-bold">
                               {l.winRate.toFixed(1)}% win
                             </span>
                             <span className="text-gray-400 text-[9px] font-bold">
                               {l.wins}W/{l.totalBets - l.wins}L
                             </span>
                             {l.biggestWin > 0 && (
-                              <span className="text-[#FFD700] text-[9px] font-bold">
+                              <span className="text-[#DDD7FE] text-[9px] font-bold">
                                 🎯 {l.biggestWin.toFixed(4)}
                               </span>
                             )}
@@ -985,17 +985,17 @@ export function GamePage() {
                         <div className="text-right flex-shrink-0">
                           {isTop10 && (l.rewardUsd ?? 0) > 0 ? (
                             <>
-                              <div className="bg-[#FFD700] text-black font-extrabold text-[10px] px-1.5 py-0.5 border border-black leading-none">
+                              <div className="bg-[#6E54FF] text-white font-extrabold text-[10px] px-1.5 py-0.5 border border-black leading-none">
                                 🎁 ${(l.rewardUsd ?? 0).toFixed(0)}{" "}
                                 {potCurrency}
                               </div>
-                              <div className="text-[8px] text-[#FFD700]/70 font-bold mt-0.5">
+                              <div className="text-[8px] text-[#DDD7FE]/70 font-bold mt-0.5">
                                 REWARD
                               </div>
                             </>
                           ) : (
                             <>
-                              <div className="text-[#00FF88] font-extrabold text-[10px] leading-none">
+                              <div className="text-[#85E6FF] font-extrabold text-[10px] leading-none">
                                 {l.totalWinnings.toFixed(4)}
                               </div>
                               <div className="text-[8px] text-gray-500 font-bold">
@@ -1015,9 +1015,9 @@ export function GamePage() {
 
         {/* ── HISTORY TAB ── */}
         {tab === "history" && (
-          <div className="flex-1 flex flex-col overflow-hidden bg-[#0f0f23]">
+          <div className="flex-1 flex flex-col overflow-hidden bg-[#070412]">
             <div className="shrink-0 px-3 py-2 flex items-center justify-between border-b-2 border-black/20">
-              <h2 className="font-extrabold text-[#FFD700] text-sm uppercase">
+              <h2 className="font-extrabold text-[#DDD7FE] text-sm uppercase">
                 Trade History
               </h2>
               {historyTotal > 0 && (
@@ -1035,7 +1035,7 @@ export function GamePage() {
                 </div>
               ) : historyLoading ? (
                 <div className="flex items-center justify-center py-10">
-                  <span className="neo-btn bg-[#FFD700] text-black text-xs font-bold px-4 py-2 animate-pulse pointer-events-none">
+                  <span className="neo-btn bg-[#6E54FF] text-white text-xs font-bold px-4 py-2 animate-pulse pointer-events-none">
                     LOADING...
                   </span>
                 </div>
@@ -1051,11 +1051,11 @@ export function GamePage() {
                   {historyList.map((h) => (
                     <div
                       key={h.betId}
-                      className="flex items-center justify-between bg-[#1a1a3e] border-2 border-black shadow-[3px_3px_0px_#000] px-3 py-2"
+                      className="flex items-center justify-between bg-[#160b32] border-2 border-black shadow-[3px_3px_0px_#000] px-3 py-2"
                     >
                       <div
                         className={`neo-badge text-[10px] font-extrabold px-2 py-0.5
-                        ${h.won ? "bg-[#00FF88] text-black" : "bg-[#FF6B6B] text-white"}`}
+                        ${h.won ? "bg-[#85E6FF] text-black" : "bg-[#FF8EE4] text-black"}`}
                       >
                         {h.won ? "WIN" : "LOSS"}
                       </div>
@@ -1063,7 +1063,7 @@ export function GamePage() {
                         {h.amount} × {h.multiplier.toFixed(1)}x
                       </span>
                       <span
-                        className={`text-[10px] font-extrabold ${h.won ? "text-[#00FF88]" : "text-[#FF6B6B]"}`}
+                        className={`text-[10px] font-extrabold ${h.won ? "text-[#85E6FF]" : "text-[#FF8EE4]"}`}
                       >
                         {h.won
                           ? `+${h.payout.toFixed(6)}`
@@ -1076,12 +1076,12 @@ export function GamePage() {
             </div>
             {/* Pagination */}
             {address && historyTotal > 0 && !historyLoading && (
-              <div className="shrink-0 border-t-4 border-black bg-[#1a1a2e] px-3 py-2 flex items-center justify-between gap-2">
+              <div className="shrink-0 border-t-4 border-black bg-[#0E091C] px-3 py-2 flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => setHistoryPage((p) => Math.max(0, p - 1))}
                   disabled={historyPage === 0}
-                  className="neo-btn bg-[#FFD700] text-black text-[10px] font-bold px-3 py-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="neo-btn bg-[#6E54FF] text-white text-[10px] font-bold px-3 py-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   ← PREV
                 </button>
@@ -1095,7 +1095,7 @@ export function GamePage() {
                   disabled={
                     (historyPage + 1) * HISTORY_PAGE_SIZE >= historyTotal
                   }
-                  className="neo-btn bg-[#FFD700] text-black text-[10px] font-bold px-3 py-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="neo-btn bg-[#6E54FF] text-white text-[10px] font-bold px-3 py-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   NEXT →
                 </button>
@@ -1106,7 +1106,7 @@ export function GamePage() {
       </div>
 
       {/* ═══════════════ BOTTOM TAB BAR ═══════════════ */}
-      <nav className="shrink-0 bg-[#FFD700] border-t-4 border-black flex items-stretch">
+      <nav className="shrink-0 bg-[#6E54FF] border-t-4 border-black flex items-stretch">
         <TabBtn
           active={tab === "game"}
           label="GAME"
@@ -1150,8 +1150,8 @@ function TabBtn({
       className={`flex-1 flex flex-col items-center justify-center py-2 transition-all
         ${
           active
-            ? "bg-black text-[#FFD700]"
-            : "bg-[#FFD700] text-black hover:bg-[#f0c800] active:bg-[#e0b800]"
+            ? "bg-[#0E091C] text-[#DDD7FE]"
+            : "bg-[#6E54FF] text-white hover:bg-[#5a44ee] active:bg-[#4a38da]"
         }`}
     >
       <span className="text-base leading-none">{icon}</span>
