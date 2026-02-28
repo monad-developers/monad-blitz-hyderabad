@@ -775,9 +775,9 @@ export function GamePage() {
                     setMarket("tsla");
                   }}
                   className={`flex-1 py-1 text-[10px] font-bold uppercase rounded border-2 transition-all ${
-                    assetCategory === "metal"
-                      ? "bg-[#6E54FF] text-white border-black shadow-[2px_2px_0px_#000]"
-                      : "bg-[#0E091C] text-gray-400 border-black/30 hover:border-[#6E54FF]/50 hover:text-[#6E54FF]"
+                    assetCategory === "stock"
+                      ? "bg-[#6E54FF] text-black border-black shadow-[2px_2px_0px_#000]"
+                      : "bg-[#1a1a2e] text-gray-400 border-black/30 hover:border-[##6E54FF]/50 hover:text-[#6E54FF]"
                   }`}
                 >
                   Stocks
