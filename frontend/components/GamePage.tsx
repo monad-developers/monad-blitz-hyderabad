@@ -17,7 +17,17 @@ import { fetchPrice } from "@/lib/price";
 import { contractAddress, contractABI } from "@/lib/contract";
 import { BoxChart } from "@/components/BoxChart";
 import type { ShareResult } from "@/components/BoxChart";
-
+import {
+  Coins,
+  Trophy,
+  Medal,
+  BarChart2,
+  Target,
+  Gift,
+  ScrollText,
+  Gamepad2,
+  X,
+} from "lucide-react";
 const MARKET_LABELS: Record<Market, string> = {
   eth: "ETH",
   mon: "MON",
@@ -529,8 +539,8 @@ export function GamePage() {
         <div className="shrink-0 bg-[#0E091C] border-b-4 border-black px-3 py-2 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 flex-wrap">
             <div className="flex items-center gap-1 bg-[#070412] border-2 border-[#85E6FF] px-2 py-0.5 rounded">
-              <span className="text-[9px] font-bold text-gray-400 uppercase">
-                💰
+              <span className="text-gray-400">
+                <Coins className="w-3 h-3" />
               </span>
               <span className="font-extrabold text-[#85E6FF] text-[11px]">
                 {isLoadingBalance ? "···" : balance.toFixed(6)}
@@ -582,9 +592,11 @@ export function GamePage() {
           <button
             type="button"
             onClick={clearError}
-            className="text-black font-extrabold text-sm"
+            className="text-black font-extrabold text-sm flex items-center justify-center auto-cols-auto p-1"
+            title="Close error"
+            aria-label="Close error"
           >
-            ✕
+            <X className="w-4 h-4" />
           </button>
         </div>
       )}
@@ -868,10 +880,11 @@ export function GamePage() {
             </div>
 
             {/* $50 USDC Prize Pool Banner */}
-            <div className="relative overflow-hidden border-4 border-[#6E54FF] shadow-[0_0_20px_#6E54FFaa] bg-gradient-to-br from-[#0E091C] via-[#1a0e3e] to-[#0E091C]">
+            <div className="relative overflow-hidden border-4 border-[#6E54FF] shadow-[0_0_20px_#6E54FFaa] bg-linear-to-br from-[#0E091C] via-[#1a0e3e] to-[#0E091C]">
               <div className="bg-[#6E54FF] px-3 py-1 flex items-center justify-between">
-                <span className="text-white font-extrabold text-[9px] uppercase tracking-[0.15em]">
-                  🏆 Weekly Prize Pool — Top 10 by Volume
+                <span className="text-white font-extrabold text-[9px] uppercase tracking-[0.15em] flex items-center gap-1.5">
+                  <Trophy className="w-3.5 h-3.5" /> Weekly Prize Pool — Top 10
+                  by Volume
                 </span>
                 <span className="text-white font-bold text-[8px] uppercase tracking-wide">
                   Each winner gets $5
@@ -889,16 +902,16 @@ export function GamePage() {
                     Bet more volume → climb higher → earn rewards
                   </p>
                 </div>
-                <div className="text-right flex-shrink-0">
+                <div className="text-right shrink-0">
                   <div className="flex flex-col items-end gap-1">
-                    <div className="bg-[#FFD700] text-black font-extrabold text-xs px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_#000]">
-                      🥇 $5 {potCurrency}
+                    <div className="bg-[#FFD700] text-black font-extrabold text-xs px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_#000] flex items-center gap-1">
+                      <Medal className="w-3.5 h-3.5" /> $5 {potCurrency}
                     </div>
-                    <div className="bg-[#C0C0C0] text-black font-extrabold text-xs px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_#000]">
-                      🥈 $5 {potCurrency}
+                    <div className="bg-[#C0C0C0] text-black font-extrabold text-xs px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_#000] flex items-center gap-1">
+                      <Medal className="w-3.5 h-3.5" /> $5 {potCurrency}
                     </div>
-                    <div className="bg-[#CD7F32] text-black font-extrabold text-xs px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_#000]">
-                      🥉 $5 {potCurrency}
+                    <div className="bg-[#CD7F32] text-black font-extrabold text-xs px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_#000] flex items-center gap-1">
+                      <Medal className="w-3.5 h-3.5" /> $5 {potCurrency}
                     </div>
                     <div className="bg-[#1B1D21] text-[#DDD7FE] font-bold text-[9px] px-2 py-0.5 border border-black">
                       #4–10 · $5 each
@@ -916,7 +929,7 @@ export function GamePage() {
               </div>
             ) : leaders.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-10 gap-2">
-                <span className="text-3xl">🏆</span>
+                <Trophy className="w-8 h-8 text-[#FFD700]" />
                 <span className="text-gray-500 font-bold text-xs uppercase">
                   No trades yet. Be the first!
                 </span>
@@ -928,14 +941,14 @@ export function GamePage() {
                     address &&
                     l.address.toLowerCase() === address.toLowerCase();
                   const isTop10 = l.rank <= 10;
-                  const rankEmoji =
-                    l.rank === 1
-                      ? "🥇"
-                      : l.rank === 2
-                        ? "🥈"
-                        : l.rank === 3
-                          ? "🥉"
-                          : null;
+                  const rankIcon =
+                    l.rank === 1 ? (
+                      <Medal className="w-4 h-4" />
+                    ) : l.rank === 2 ? (
+                      <Medal className="w-4 h-4" />
+                    ) : l.rank === 3 ? (
+                      <Medal className="w-4 h-4" />
+                    ) : null;
                   const name = l.displayName || l.username || short(l.address);
 
                   return (
@@ -951,7 +964,7 @@ export function GamePage() {
                     >
                       <div className="flex items-center gap-2.5">
                         <div
-                          className={`w-8 h-8 flex items-center justify-center flex-shrink-0 border-2 border-black font-extrabold text-xs ${
+                          className={`w-8 h-8 flex items-center justify-center shrink-0 border-2 border-black font-extrabold text-xs ${
                             l.rank === 1
                               ? "bg-[#FFD700] text-black"
                               : l.rank === 2
@@ -961,7 +974,7 @@ export function GamePage() {
                                   : "bg-[#1B1D21] text-[#DDD7FE]"
                           }`}
                         >
-                          {rankEmoji ?? `#${l.rank}`}
+                          {rankIcon ?? `#${l.rank}`}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
@@ -980,8 +993,9 @@ export function GamePage() {
                             )}
                           </div>
                           <div className="flex items-center gap-x-2.5 gap-y-0.5 mt-0.5 flex-wrap">
-                            <span className="text-[#85E6FF] text-[9px] font-extrabold">
-                              📊 {l.totalBetted.toFixed(4)} MON
+                            <span className="text-[#85E6FF] text-[9px] font-extrabold flex items-center gap-1">
+                              <BarChart2 className="w-3 h-3" />{" "}
+                              {l.totalBetted.toFixed(4)} MON
                             </span>
                             <span className="text-[#85E6FF] text-[9px] font-bold">
                               {l.winRate.toFixed(1)}% win
@@ -990,18 +1004,19 @@ export function GamePage() {
                               {l.wins}W/{l.totalBets - l.wins}L
                             </span>
                             {l.biggestWin > 0 && (
-                              <span className="text-[#DDD7FE] text-[9px] font-bold">
-                                🎯 {l.biggestWin.toFixed(4)}
+                              <span className="text-[#DDD7FE] text-[9px] font-bold flex items-center gap-1">
+                                <Target className="w-3 h-3" />{" "}
+                                {l.biggestWin.toFixed(4)}
                               </span>
                             )}
                           </div>
                         </div>
-                        <div className="text-right flex-shrink-0">
+                        <div className="text-right shrink-0">
                           {isTop10 && (l.rewardUsd ?? 0) > 0 ? (
                             <>
-                              <div className="bg-[#6E54FF] text-white font-extrabold text-[10px] px-1.5 py-0.5 border border-black leading-none">
-                                🎁 ${(l.rewardUsd ?? 0).toFixed(0)}{" "}
-                                {potCurrency}
+                              <div className="bg-[#6E54FF] text-white font-extrabold text-[10px] px-1.5 py-0.5 border border-black leading-none flex items-center gap-1">
+                                <Gift className="w-3 h-3" /> $
+                                {(l.rewardUsd ?? 0).toFixed(0)} {potCurrency}
                               </div>
                               <div className="text-[8px] text-[#DDD7FE]/70 font-bold mt-0.5">
                                 REWARD
@@ -1055,7 +1070,7 @@ export function GamePage() {
                 </div>
               ) : historyList.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-10 gap-2">
-                  <span className="text-3xl">📜</span>
+                  <ScrollText className="w-8 h-8 text-gray-400" />
                   <span className="text-gray-500 font-bold text-xs uppercase">
                     No trades yet
                   </span>
@@ -1124,21 +1139,21 @@ export function GamePage() {
         <TabBtn
           active={tab === "game"}
           label="GAME"
-          icon="🎮"
+          icon={<Gamepad2 className="w-5 h-5" />}
           onClick={() => setTab("game")}
         />
         <div className="w-[3px] bg-black" />
         <TabBtn
           active={tab === "ranks"}
           label="RANKS"
-          icon="🏆"
+          icon={<Trophy className="w-5 h-5" />}
           onClick={() => setTab("ranks")}
         />
         <div className="w-[3px] bg-black" />
         <TabBtn
           active={tab === "history"}
           label="HISTORY"
-          icon="📜"
+          icon={<ScrollText className="w-5 h-5" />}
           onClick={() => setTab("history")}
         />
       </nav>
@@ -1154,7 +1169,7 @@ function TabBtn({
 }: {
   active: boolean;
   label: string;
-  icon: string;
+  icon: React.ReactNode;
   onClick: () => void;
 }) {
   return (
@@ -1168,7 +1183,7 @@ function TabBtn({
             : "bg-[#6E54FF] text-white hover:bg-[#5a44ee] active:bg-[#4a38da]"
         }`}
     >
-      <span className="text-base leading-none">{icon}</span>
+      <span className="flex items-center justify-center mb-0.5">{icon}</span>
       <span className="text-[9px] font-extrabold uppercase tracking-wider mt-0.5">
         {label}
       </span>
