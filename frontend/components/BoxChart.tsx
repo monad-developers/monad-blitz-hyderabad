@@ -6,7 +6,7 @@ import { useGameStore } from "@/lib/store/gameStore";
 import type { Market } from "@/lib/store/gameStore";
 import { playWinSound, playLoseSound, playSelectSound } from "@/lib/sounds";
 
-const BLOCK_MS = 30 * 1000;
+const BLOCK_MS = 15 * 1000;
 
 interface Cell {
   id: string;
@@ -183,12 +183,14 @@ export function BoxChart({
 
   // Clear stale win/loss popups
   useEffect(() => {
-    if (betResults.length === 0) return;
-    const t = setTimeout(() => {
-      setBetResults((p) => p.filter((r) => Date.now() - r.timestamp < 2500));
+    const t = setInterval(() => {
+      setBetResults((p) => {
+        const next = p.filter((r) => Date.now() - r.timestamp < 2500);
+        return next.length === p.length ? p : next;
+      });
     }, 200);
-    return () => clearTimeout(t);
-  }, [betResults, now]);
+    return () => clearInterval(t);
+  }, []);
 
   const TOP_BAR_HEIGHT = 28;
   const chartHeight = Math.max(0, height - TOP_BAR_HEIGHT);
@@ -199,7 +201,7 @@ export function BoxChart({
   const axisWidth = isMobile ? 48 : 56;
   const chartWidth = width - axisWidth;
   const tipX = axisWidth + chartWidth * 0.35;
-  const numRows = isMobile ? 6 : 8;
+  const numRows = isMobile ? 5 : 7;
   const baselinePrice = scaleAnchorPrice;
   const priceDecimals = PRICE_DECIMALS[market];
   const priceFmtOpts = {
@@ -309,16 +311,10 @@ export function BoxChart({
       const bet = cellBets.get(cell.id);
       if (!bet) return;
 
-      const isCrossing =
-        cell.status === "active" ||
-        cell.status === "won" ||
-        cell.status === "lost";
-      if (!isCrossing) return;
+      const shouldResolve = cell.status === "won" || cell.status === "lost";
+      if (!shouldResolve) return;
 
-      const won =
-        currentPrice > 0 &&
-        currentPrice <= cell.priceTop &&
-        currentPrice >= cell.priceBottom;
+      const won = cell.status === "won";
       const payout = won ? bet.amount * bet.multiplier : 0;
 
       setBetResults((prev) => [

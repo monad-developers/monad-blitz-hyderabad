@@ -389,9 +389,12 @@ export function GamePage() {
       .finally(() => setHistoryLoading(false));
   }, [tab, address, historyPage]);
 
+  const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
   const showToast = useCallback((msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast(null), 3000);
+    if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
+    toastTimeoutRef.current = setTimeout(() => setToast(null), 3000);
   }, []);
 
   const handleDeposit = async () => {
