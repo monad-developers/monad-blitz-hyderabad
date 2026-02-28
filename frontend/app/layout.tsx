@@ -9,7 +9,7 @@ const font = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "TradeBlitz",
+  title: "Hylo",
   description: "Speculative prediction market on Monad Testnet",
 };
 

@@ -14,11 +14,7 @@ import { useAppKit } from "@reown/appkit/react";
 import { useGameStore } from "@/lib/store/gameStore";
 import type { Market } from "@/lib/store/gameStore";
 import { fetchPrice } from "@/lib/price";
-import {
-  contractAddress,
-  contractABI,
-  MONAD_EXPLORER_TX_URL,
-} from "@/lib/contract";
+import { contractAddress, contractABI } from "@/lib/contract";
 import { BoxChart } from "@/components/BoxChart";
 import type { ShareResult } from "@/components/BoxChart";
 
@@ -153,7 +149,7 @@ function BetPanel({
             step="0.00001"
             value={betAmount}
             placeholder={placeholder}
-            title={`Max balance: ${maxBalance.toFixed(6)} ETH`}
+            title={`Max balance: ${maxBalance.toFixed(6)} MON`}
             onChange={(e) => setBetAmount(e.target.value)}
             className="neo-input w-20 text-xs !py-1.5"
           />
@@ -198,7 +194,7 @@ function BetPanel({
       {(!hasWallet || noBalance) && (
         <div className="flex items-center mt-1">
           <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-            {!hasWallet ? "Connect wallet to play" : "Deposit ETH to bet"}
+            {!hasWallet ? "Connect wallet to play" : "Deposit MON to bet"}
           </p>
         </div>
       )}
@@ -229,13 +225,14 @@ export function GamePage() {
   const [assetCategory, setAssetCategory] = useState<AssetCategory>("crypto");
 
   const visibleMarkets: Market[] =
-    assetCategory === "crypto" ? ["eth", "mon"]
-    : assetCategory === "metal" ? ["gold", "silver"]
-    : ["tsla", "googl"];
+    assetCategory === "crypto"
+      ? ["eth", "mon"]
+      : assetCategory === "metal"
+        ? ["gold", "silver"]
+        : ["tsla", "googl"];
 
   const [leaders, setLeaders] = useState<Leader[]>([]);
   const [loadingLeaders, setLoadingLeaders] = useState(false);
-  const [potPool, setPotPool] = useState<number>(50);
   const [potCurrency, setPotCurrency] = useState<string>("USDC");
   const [historyPage, setHistoryPage] = useState(0);
   const [historyList, setHistoryList] = useState<
@@ -337,7 +334,6 @@ export function GamePage() {
       .then((r) => r.json())
       .then((d) => {
         if (Array.isArray(d.leaderboard)) setLeaders(d.leaderboard);
-        if (typeof d.potPool === "number") setPotPool(d.potPool);
         if (typeof d.potCurrency === "string") setPotCurrency(d.potCurrency);
       })
       .catch(() => {})
@@ -412,7 +408,7 @@ export function GamePage() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        showToast(`+${data.credited} ETH deposited!`);
+        showToast(`+${data.credited} MON deposited!`);
         fetchBalance(address);
         setShowDeposit(false);
       } else {
@@ -474,7 +470,7 @@ export function GamePage() {
       });
       const confirmData = await confirmRes.json();
       if (confirmRes.ok && confirmData.status === "confirmed") {
-        showToast(`Withdrew ${amt} ETH`);
+        showToast(`Withdrew ${amt} MON`);
         fetchBalance(address);
         setShowWithdraw(false);
         setWithdrawAmount("");
@@ -501,7 +497,7 @@ export function GamePage() {
       <header className="shrink-0 bg-[#6E54FF] border-b-4 border-black px-4 py-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <h1 className="font-extrabold text-white text-base tracking-tight uppercase">
-            TradeBlitz
+            Hylo
           </h1>
           <span className="text-[9px] font-bold bg-[#DDD7FE] text-[#6E54FF] px-1.5 py-0.5 rounded uppercase tracking-wider">
             Monad
@@ -539,7 +535,7 @@ export function GamePage() {
               <span className="font-extrabold text-[#85E6FF] text-[11px]">
                 {isLoadingBalance ? "···" : balance.toFixed(6)}
               </span>
-              <span className="text-[8px] font-bold text-gray-400">ETH</span>
+              <span className="text-[8px] font-bold text-gray-400">MON</span>
             </div>
             {/* Protocol TVL pill */}
             <div className="flex items-center gap-1 bg-[#070412] border border-[#6E54FF]/40 px-2 py-0.5 rounded">
@@ -547,7 +543,7 @@ export function GamePage() {
               <span className="font-bold text-white text-[10px]">
                 {tvl.toFixed(3)}
               </span>
-              <span className="text-[8px] text-gray-500">ETH</span>
+              <span className="text-[8px] text-gray-500">MON</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -613,16 +609,16 @@ export function GamePage() {
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="font-extrabold text-black text-sm uppercase">
-              Deposit ETH
+              Deposit MON
             </h2>
             <p className="text-[10px] text-gray-600 font-bold">
-              Sends ETH to the TradeBlitz contract on Monad Testnet. Balance
-              credited after on-chain confirmation.
+              Sends MON to the Hylo contract on Monad Testnet. Balance credited
+              after on-chain confirmation.
             </p>
             <p className="text-[10px] font-bold text-black">
               Wallet:{" "}
               <span className="text-[#85E6FF] font-extrabold">
-                {walletBalanceData ? walletBalanceEth.toFixed(6) : "···"} ETH
+                {walletBalanceData ? walletBalanceEth.toFixed(6) : "···"} MON
               </span>
             </p>
             <div className="flex gap-1.5">
@@ -665,7 +661,7 @@ export function GamePage() {
             >
               {depositPending
                 ? "CONFIRMING..."
-                : `DEPOSIT ${depositAmount} ETH`}
+                : `DEPOSIT ${depositAmount} MON`}
             </button>
           </div>
         </div>
@@ -682,16 +678,16 @@ export function GamePage() {
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="font-extrabold text-black text-sm uppercase">
-              Withdraw ETH
+              Withdraw MON
             </h2>
             <p className="text-[10px] text-gray-600 font-bold">
               Server signs your withdrawal; you claim on-chain on Monad.
-              Balance: {balance.toFixed(6)} ETH · Contract:{" "}
-              {contractBalanceEth.toFixed(6)} ETH
+              Balance: {balance.toFixed(6)} MON · Contract:{" "}
+              {contractBalanceEth.toFixed(6)} MON
             </p>
             {contractShortfall && (
               <div className="bg-[#FFAE45] border-2 border-black shadow-[2px_2px_0px_#000] px-3 py-2 text-[10px] font-bold text-black">
-                You can withdraw up to {maxWithdraw.toFixed(6)} ETH right now.
+                You can withdraw up to {maxWithdraw.toFixed(6)} MON right now.
                 More available soon.
               </div>
             )}
@@ -730,7 +726,7 @@ export function GamePage() {
             >
               {withdrawPending
                 ? "CONFIRMING..."
-                : `WITHDRAW ${withdrawAmount || "0"} ETH`}
+                : `WITHDRAW ${withdrawAmount || "0"} MON`}
             </button>
           </div>
         </div>
@@ -779,9 +775,9 @@ export function GamePage() {
                     setMarket("tsla");
                   }}
                   className={`flex-1 py-1 text-[10px] font-bold uppercase rounded border-2 transition-all ${
-                    assetCategory === "stock"
-                      ? "bg-[#FFD700] text-black border-black shadow-[2px_2px_0px_#000]"
-                      : "bg-[#1a1a2e] text-gray-400 border-black/30 hover:border-[#FFD700]/50 hover:text-[#FFD700]"
+                    assetCategory === "metal"
+                      ? "bg-[#6E54FF] text-white border-black shadow-[2px_2px_0px_#000]"
+                      : "bg-[#0E091C] text-gray-400 border-black/30 hover:border-[#6E54FF]/50 hover:text-[#6E54FF]"
                   }`}
                 >
                   Stocks
@@ -842,7 +838,6 @@ export function GamePage() {
                     .then((d) => {
                       if (Array.isArray(d.leaderboard))
                         setLeaders(d.leaderboard);
-                      if (typeof d.potPool === "number") setPotPool(d.potPool);
                       if (typeof d.potCurrency === "string")
                         setPotCurrency(d.potCurrency);
                     })
@@ -862,7 +857,7 @@ export function GamePage() {
               </span>
               <span className="text-[9px] font-bold text-gray-400">
                 TVL:{" "}
-                <span className="text-[#DDD7FE]">{tvl.toFixed(4)} ETH</span>
+                <span className="text-[#DDD7FE]">{tvl.toFixed(4)} MON</span>
               </span>
               <span className="text-[9px] font-bold text-gray-400">
                 Players:{" "}
@@ -986,7 +981,7 @@ export function GamePage() {
                           </div>
                           <div className="flex items-center gap-x-2.5 gap-y-0.5 mt-0.5 flex-wrap">
                             <span className="text-[#85E6FF] text-[9px] font-extrabold">
-                              📊 {l.totalBetted.toFixed(4)} ETH
+                              📊 {l.totalBetted.toFixed(4)} MON
                             </span>
                             <span className="text-[#85E6FF] text-[9px] font-bold">
                               {l.winRate.toFixed(1)}% win
@@ -1018,7 +1013,7 @@ export function GamePage() {
                                 {l.totalWinnings.toFixed(4)}
                               </div>
                               <div className="text-[8px] text-gray-500 font-bold">
-                                ETH WON
+                                MON WON
                               </div>
                             </>
                           )}

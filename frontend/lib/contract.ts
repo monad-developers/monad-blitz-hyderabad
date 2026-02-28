@@ -1,4 +1,4 @@
-// Monad Testnet contract address for the TradeBlitz treasury
+// Monad Testnet contract address for the Hylo treasury
 // Deploy the same contract on Monad and update this address
 export const contractAddress = (process.env.NEXT_PUBLIC_CONTRACT_ADDRESS ||
   "0x47BEFDAc2d16eE56cB5eD5d11f6F6F7d243a257E") as `0x${string}`;

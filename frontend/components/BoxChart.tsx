@@ -386,7 +386,7 @@ export function BoxChart({
       if (won) playWinSound();
       else playLoseSound();
       onToast(
-        won ? `WON +${payout.toFixed(6)} ETH!` : `LOST ${bet.amount} ETH`,
+        won ? `WON +${payout.toFixed(6)} MON!` : `LOST ${bet.amount} MON`,
       );
       onResult?.({
         won,
@@ -433,7 +433,7 @@ export function BoxChart({
       if (cell.status !== "future" || !userAddress) return;
       const amount = parseFloat(betAmount) || balance;
       if (!(amount > 0)) {
-        onToast("Deposit ETH first!");
+        onToast("Deposit MON first!");
         return;
       }
       if (balance < amount) {
@@ -451,7 +451,7 @@ export function BoxChart({
       });
       if (result) {
         playSelectSound();
-        onToast(`Bet ${amount} ETH × ${cell.multiplier.toFixed(2)}x`);
+        onToast(`Bet ${amount} MON × ${cell.multiplier.toFixed(2)}x`);
       }
     },
     [betAmount, balance, userAddress, placeBoxBet, onToast],
@@ -723,7 +723,7 @@ export function BoxChart({
                     <span>{displayMultiplier.toFixed(1)}x</span>
                     {potentialWin > 0 && (
                       <span className="text-[8px] font-extrabold text-[#85E6FF] leading-tight mt-0.5">
-                        Win: {potentialWin.toFixed(6)} ETH
+                        Win: {potentialWin.toFixed(6)} MON
                       </span>
                     )}
                   </button>
