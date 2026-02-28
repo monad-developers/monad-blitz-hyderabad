@@ -24,10 +24,14 @@ import type { ShareResult } from "@/components/BoxChart";
 
 const MARKET_LABELS: Record<Market, string> = {
   eth: "ETH",
+  mon: "MON",
   gold: "GOLD",
+  silver: "SILVER",
+  tsla: "Tesla",
+  googl: "Google",
 };
 
-type AssetCategory = "crypto" | "metal";
+type AssetCategory = "crypto" | "metal" | "stock";
 const MIN_BET = 0.00001;
 
 function roundEth(n: number) {
@@ -224,9 +228,10 @@ export function GamePage() {
   const [withdrawPending, setWithdrawPending] = useState(false);
   const [assetCategory, setAssetCategory] = useState<AssetCategory>("crypto");
 
-  // With only ETH for crypto and Gold for metal, visibleMarkets is always 1 item
   const visibleMarkets: Market[] =
-    assetCategory === "crypto" ? ["eth"] : ["gold"];
+    assetCategory === "crypto" ? ["eth", "mon"]
+    : assetCategory === "metal" ? ["gold", "silver"]
+    : ["tsla", "googl"];
 
   const [leaders, setLeaders] = useState<Leader[]>([]);
   const [loadingLeaders, setLoadingLeaders] = useState(false);
@@ -766,6 +771,20 @@ export function GamePage() {
                   }`}
                 >
                   Metals
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAssetCategory("stock");
+                    setMarket("tsla");
+                  }}
+                  className={`flex-1 py-1 text-[10px] font-bold uppercase rounded border-2 transition-all ${
+                    assetCategory === "stock"
+                      ? "bg-[#FFD700] text-black border-black shadow-[2px_2px_0px_#000]"
+                      : "bg-[#1a1a2e] text-gray-400 border-black/30 hover:border-[#FFD700]/50 hover:text-[#FFD700]"
+                  }`}
+                >
+                  Stocks
                 </button>
               </div>
               <div className="flex gap-1">

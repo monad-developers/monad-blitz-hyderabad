@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
-// Only ETH and Gold markets are supported
-export type Market = 'eth' | 'gold';
+// Crypto: ETH, MON — Metals: Gold, Silver — Stocks: TSLA, GOOGL
+export type Market = 'eth' | 'mon' | 'gold' | 'silver' | 'tsla' | 'googl';
 
 const BLOCK_MS = 30 * 1000; // 30s per block
 const MAX_HISTORY = 200;
